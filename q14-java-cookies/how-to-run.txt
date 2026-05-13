@@ -1,0 +1,138 @@
+Q14 - Servlet Cookies | How to Run in Eclipse IDE for Enterprise Java (2026-03)
+================================================================================
+
+PROJECT STRUCTURE (copy files to these locations in Eclipse):
+--------------------------------------------------------------
+  JavaCookies1/
+  ├── src/
+  │   └── main/
+  │       ├── java/
+  │       │   ├── SetCookieServlet.java    ← handles saving the cookie
+  │       │   └── GetCookieServlet.java    ← handles reading the cookie
+  │       └── webapp/
+  │           ├── index.html               ← main UI (Bootstrap form)
+  │           └── WEB-INF/
+  │               ├── lib/                 ← empty (no external jars needed)
+  │               └── web.xml              ← servlet URL mappings
+
+================================================================================
+STEP 1 — Create Dynamic Web Project in Eclipse
+================================================================================
+  1. Open Eclipse IDE for Enterprise Java and Web Developers.
+  2. Go to: File → New → Dynamic Web Project
+  3. Set Project Name: JavaCookies1
+  4. Set Target Runtime: Apache Tomcat v9.0
+     (If Tomcat is not listed, see STEP 2 first, then come back)
+  5. Click Finish.
+
+================================================================================
+STEP 2 — Add Tomcat 9 Server to Eclipse (if not already done)
+================================================================================
+  1. Go to: Window → Preferences → Server → Runtime Environments
+  2. Click Add → Select "Apache Tomcat v9.0" → Click Next
+  3. Browse to your extracted Tomcat folder (e.g., C:\Tomcat9)
+     ⚠ Select the ROOT folder (must contain: bin/, conf/, lib/, webapps/)
+  4. Click Finish → Apply and Close.
+
+================================================================================
+STEP 3 — Fix: Dynamic Web Module Must Be 4.0 (NOT 5.0)
+================================================================================
+  ⚠ IMPORTANT: Eclipse 2026-03 defaults to Web Module 5.0 (Jakarta EE).
+    Tomcat 9 only supports version 4.0 (Java EE). Mismatch = errors.
+
+  Fix:
+  1. Right-click project → Properties → Project Facets
+  2. Change "Dynamic Web Module" from 5.0 → 4.0
+  3. Click "Further configuration available..." → set Runtime to Tomcat v9.0
+  4. Click Apply → OK.
+
+================================================================================
+STEP 4 — Copy Files into Eclipse Project
+================================================================================
+  1. Copy SetCookieServlet.java → src/main/java/
+  2. Copy GetCookieServlet.java → src/main/java/
+  3. Copy index.html           → src/main/webapp/
+  4. Copy web.xml              → src/main/webapp/WEB-INF/
+     (Replace the default generated web.xml — it uses version 5.0 by default)
+
+================================================================================
+STEP 5 — Fix Build Path (if "HttpServlet not found" error appears)
+================================================================================
+  1. Right-click project → Build Path → Configure Build Path
+  2. Click "Add Library" → Select "Server Runtime"
+  3. Choose "Apache Tomcat v9.0" → Finish → Apply and Close.
+  ✔ This gives Eclipse access to javax.servlet.* from Tomcat's lib folder.
+
+================================================================================
+STEP 6 — Add Project to Tomcat Server
+================================================================================
+  1. Go to the "Servers" tab at the bottom of Eclipse.
+     (If not visible: Window → Show View → Servers)
+  2. Right-click Tomcat v9.0 server → Add and Remove...
+  3. Move "JavaCookies1" to "Configured" side → Finish.
+
+================================================================================
+STEP 7 — Clean and Run
+================================================================================
+  1. Go to: Project → Clean → select JavaCookies1 → OK
+  2. Right-click project → Run As → Run on Server
+  3. Select Tomcat v9.0 → Finish.
+
+================================================================================
+STEP 8 — Open in Browser
+================================================================================
+  URL: http://localhost:8080/JavaCookies1/
+
+  Flow:
+  1. Enter your name in the form → click "Save Cookie"
+     → Cookie is stored in the browser for 1 hour.
+  2. Click "Get Cookie"
+     → Displays: "Welcome [your name] 👋"
+     → If no cookie: "No Cookie Found"
+
+================================================================================
+COMMON ERRORS & FIXES
+================================================================================
+
+  ❌ 404 Not Found (/JavaCookies1/setCookie or /getCookie)
+  ✔ Fix:
+    - Check web.xml url-pattern matches: /setCookie and /getCookie
+    - Right-click Tomcat server → Clean → Restart
+    - Project → Clean → Run As → Run on Server again
+
+  ❌ ClassNotFoundException: SetCookieServlet
+  ✔ Fix:
+    - Make sure servlet class names in web.xml match exactly (case-sensitive)
+    - web.xml should use: <servlet-class>SetCookieServlet</servlet-class>
+    - Project → Clean to recompile
+
+  ❌ HttpServlet cannot be resolved / javax.servlet not found
+  ✔ Fix:
+    - Add Tomcat to Build Path (see STEP 5)
+    - Make sure imports use javax.servlet.* (NOT jakarta.servlet.*)
+
+  ❌ Server fails to start / bootstrap.jar not found
+  ✔ Fix:
+    - Remove Tomcat from Eclipse and re-add it (see STEP 2)
+    - Make sure you selected the ROOT Tomcat folder, NOT the bin/ subfolder
+
+  ❌ Dynamic Web Module 5.0 error / Tomcat 9 not compatible
+  ✔ Fix:
+    - Change Project Facets → Dynamic Web Module → 4.0 (see STEP 3)
+    - Use javax.servlet.* imports (NOT jakarta.servlet.*)
+    - Use web.xml with version="4.0" and xmlns.jcp.org namespace
+
+  ❌ Port 8080 already in use
+  ✔ Fix:
+    - Double-click server in Servers tab → Change port from 8080 to 8081
+    - Access via: http://localhost:8081/JavaCookies1/
+
+================================================================================
+QUICK CONCEPT (For Viva/Exam)
+================================================================================
+  - A Cookie is a small piece of data stored in the browser.
+  - SetCookieServlet: receives username from form, creates a Cookie object,
+    sets 1-hour expiry, and attaches it to the HTTP response.
+  - GetCookieServlet: reads all cookies from the HTTP request, finds
+    "username", and displays the stored value.
+  - Cookies are used for session management, user preferences, and tracking.

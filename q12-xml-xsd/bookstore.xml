@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bookstore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="bookstore.xsd">
+    <book category="databases">
+        <title>Database System Concepts</title>
+        <author>Abraham Silberschatz</author>
+        <year>2019</year>
+        <price>60.50</price>
+    </book>
+    <book category="cloud">
+        <title>Cloud Computing</title>
+        <author>Thomas Erl</author>
+        <year>2013</year>
+        <price>40.00</price>
+    </book>
+</bookstore>

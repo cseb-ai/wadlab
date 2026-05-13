@@ -1,0 +1,7 @@
+Theory: Server-Side State Tracking via Servlet Containers
+
+What it is: Unlike the Client executing JS to write a cookie, this utilizes the Java Runtime Environment Backend (Apache Tomcat) to manufacture HTTP Headers containing explicit instructions commanding the user's browser to store tracking data.
+
+Why we use it: Allowing frontend JS to write sensitive cookies is dangerous. Generating cookies securely on the backend ensures sensitive payloads aren't injected maliciously by client-side browser extensions.
+
+How it works: The Servlet captures an HTTP POST Request. We instantiate the powerful `javax.servlet.http.Cookie` object in Java local memory. We manipulate caching bounds via `MaxAge`. We finally append it into the `HttpServletResponse` output stream, delivering it seamlessly back across the internet into the user's native device.

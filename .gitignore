@@ -1,0 +1,25 @@
+# Zip files
+*.zip
+
+# Extracted third-party folders
+mysql-connector-j-9.6.0/
+apache-tomcat-9.0.117-windows-x64/
+
+# Node modules
+node_modules/
+
+# Build output
+build/
+dist/
+target/
+
+# IDE files
+.idea/
+.vscode/
+*.class
+*.war
+*.jar
+
+# OS files
+.DS_Store
+Thumbs.db

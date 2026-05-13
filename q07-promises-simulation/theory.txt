@@ -1,0 +1,7 @@
+Theory: JavaScript Promise Mechanics
+
+What it is: A Promise is a specialized JavaScript object representing the eventual completion (or failure) of an asynchronous operation.
+
+Why we use it: Before Promises existed, developers used 'Callbacks' inside Callbacks inside Callbacks, creating an unreadable spaghetti-code nightmare known as 'Callback Hell'. Promises flatten execution out cleanly.
+
+How it works: A Promise rests in a 'Pending' state. Once the background process finishes, you invoke either `resolve(data)` or `reject(error)`. We then chain actions onto the result using `.then()` for successes and `.catch()` for errors, building reliable, fail-safe logic pathways.

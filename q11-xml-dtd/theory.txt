@@ -1,0 +1,7 @@
+Theory: Extensible Markup Language & DTD
+
+What it is: XML is a hardware-agnostic markup language designed to structure payloads for transmission across disparate systems. DTD (Document Type Definition) establishes a legal contract specifying how the XML is allowed to be structured.
+
+Why we use it: If an Android app asks a Python server for data, they need a universal language to communicate. XML solves this. DTD solves the parsing issue: it stops apps from crashing by catching malformed xml packets before they enter the core system.
+
+How it works: An XML file is essentially just nodes and text. By linking a DTD payload (internally inside DOCTYPE, or externally linked via files), the Eclipse parsing engine physically scans the incoming tree structure and ensures every single node matches the legal contractual sequence definitions precisely.

@@ -1,0 +1,7 @@
+Theory: Relational Data Processing
+
+What it is: Extracting, querying, and parsing relational MySQL tuples natively back into local Java runtime variables.
+
+Why we use it: Databases store raw byte arrays. Our Java backend is responsible for fetching those raw arrays and mapping them into logical Entity classes so we can perform business logic calculations on them.
+
+How it works: We execute an SQL `SELECT` instruction. The database responds by handing Java a `ResultSet` cursor. We use `rs.next()` to iterate through the external tuples row by row, executing extraction methods like `rs.getString()` to pull SQL varchars into Java string objects securely.

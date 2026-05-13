@@ -1,0 +1,7 @@
+Theory: Client-Side Stateless Persistence
+
+What it is: Cookies operate as 4KB localized storage strings injected natively directly into the user's local web browser cache.
+
+Why we use it: HTTP protocols are strictly 'stateless'. Servers instantly forget who you are every time you click a new link. Cookies fix this by physically forcing your browser to memorize temporary keys and automatically re-transmit them back to the server upon every request.
+
+How it works: Instead of manually parsing the messy `document.cookie` raw string inside JavaScript, we use modular Node abstractions like the `js-cookie` package. This enables us to natively `.set()` and `.get()` cookies exactly like standard runtime variables on the client side.

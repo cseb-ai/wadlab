@@ -1,0 +1,7 @@
+Theory: Client-Side DOM Validation
+
+What it is: Client-Side validation is the process of using JavaScript inside the browser to block users from submitting bad data (like missing passwords or invalid emails).
+
+Why we use it: Validating data strictly on the user's browser saves server bandwidth. If we didn't validate locally, the server would have to process every bad request, causing lag and database errors.
+
+How it works: JavaScript utilizes DOM Manipulation (`document.getElementById()`) to hook into HTML elements. We then write 'Regular Expressions' (RegEx), which are specialized patterns that analyze strings. For example, an email RegEx mathematically verifies the presence of an '@' symbol and a '.com'. If validation fails, JavaScript prevents the 'submit' action.

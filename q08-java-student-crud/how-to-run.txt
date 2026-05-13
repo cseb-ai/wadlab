@@ -1,0 +1,13 @@
+How to Run in Eclipse IDE:
+1. Open Eclipse IDE for Enterprise Java.
+2. Go to File -> New -> Java Project. Name the project exactly as this folder.
+3. If Eclipse prompts to create `module-info.java`, click "Create".
+   - Under the module, type: `requires java.sql;`
+4. Copy the `.java` files from this folder directly into the `src/` directory in Eclipse.
+
+Attaching MySQL Data Connector:
+1. Right-click your Project in Eclipse -> Build Path -> Configure Build Path.
+2. Select the "Libraries" tab.
+3. Click "Classpath" or "Modulepath", then click "Add External JARs...".
+4. Browse to the downloaded `mysql-connector-j.jar` file and hit apply.
+5. Right-click your `.java` file -> Run As -> Java Application.

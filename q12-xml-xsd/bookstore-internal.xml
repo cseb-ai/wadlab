@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML WITH INTERNAL INLINE XSD SCHEMA DEFINITION -->
+<root xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema>
+        <xs:element name="bookstore">
+            <xs:complexType>
+                <xs:sequence>
+                    <xs:element name="book" maxOccurs="unbounded">
+                        <xs:complexType>
+                            <xs:sequence>
+                                <xs:element name="title" type="xs:string"/>
+                                <xs:element name="author" type="xs:string"/>
+                                <xs:element name="year" type="xs:integer"/>
+                                <xs:element name="price" type="xs:decimal"/>
+                            </xs:sequence>
+                            <xs:attribute name="category" type="xs:string" use="required"/>
+                        </xs:complexType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:element>
+    </xs:schema>
+
+    <!-- ACTUAL DATA -->
+    <bookstore>
+        <book category="databases">
+            <title>Database System Concepts</title>
+            <author>Abraham Silberschatz</author>
+            <year>2019</year>
+            <price>60.50</price>
+        </book>
+    </bookstore>
+</root>

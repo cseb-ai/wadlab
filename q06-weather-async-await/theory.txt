@@ -1,0 +1,7 @@
+Theory: Asynchronous Data Polling
+
+What it is: `async` and `await` are modern JavaScript keywords that command the browser execution engine to physically pause and wait for external network requests before continuing.
+
+Why we use it: JavaScript natively executes code synchronously (line by line). If a network request takes 3 seconds, old JavaScript would freeze the entire visual interface. `async` prevents freezing.
+
+How it works: We declare our function as `async`. When we execute `await fetch()`, the system fires the network request in a background thread while keeping the website responsive. We wrap this in `try {} catch {}` logic, allowing us to gracefully capture 404 network errors without crashing the entire website.

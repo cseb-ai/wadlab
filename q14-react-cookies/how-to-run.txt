@@ -1,0 +1,5 @@
+How to Run React App:
+1. Open this folder in your terminal or Command Prompt.
+2. Type and run: npm install (This pulls the react dependencies down locally)
+3. Type and run: npm start (or npm run dev)
+4. Your browser will automatically boot the application!

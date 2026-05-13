@@ -1,0 +1,7 @@
+Theory: Core Java Database Connectivity (JDBC)
+
+What it is: JDBC is a native Java API mechanism that establishes standardized, secure pipelines bridging Java local memory and relational database engines (like MySQL).
+
+Why we use it: Java applications are stateless. Whenever you close a Java program, all variables die. We must offload critical payloads to permanent hard-disk SQL engines to ensure data survives reboots.
+
+How it works: We register the MySQL Driver via `Class.forName()`. We generate a secure bridge using `DriverManager.getConnection()`. We load DML constructs (Data Manipulation Language) natively using `PreparedStatement`. Prepared Statements physically blockade and sanitize incoming strings, completely neutralizing malicious SQL Injection hacking attempts.

@@ -1,0 +1,9 @@
+@echo off
+echo Setting up React Project...
+IF NOT EXIST node_modules (
+  echo node_modules not found. Running npm install...
+  npm install
+)
+echo Starting React Development Server...
+npm start
+pause

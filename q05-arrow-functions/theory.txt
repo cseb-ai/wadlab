@@ -1,0 +1,7 @@
+Theory: ES6 Arrow Functions & Arrays
+
+What it is: Arrow Functions (`() => {}`) are a shorter, cleaner syntax for writing standard JavaScript functions, introduced in ECMAScript 6 (ES6).
+
+Why we use it: They eliminate messy `function` keywords and implicitly bind the local context (the 'this' keyword), reducing bugs in massive codebases.
+
+How it works: In this lab, we utilize the array `.map()` method. Instead of writing a manual `for` loop to iterate over an array, `.map()` accepts our Arrow Function as an argument (a Callback). It fires the arrow function against every element invisibly, generating a perfectly transformed new array in one line of code.

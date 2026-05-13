@@ -1,0 +1,209 @@
+Q16 - Servlet Login Application | How to Run in Eclipse IDE for Enterprise Java (2026-03)
+==========================================================================================
+
+PROJECT STRUCTURE (copy files to these locations in Eclipse):
+--------------------------------------------------------------
+  Login/
+  ├── src/
+  │   └── main/
+  │       ├── java/
+  │       │   ├── DBConnection.java      ← MySQL connection utility
+  │       │   ├── LoginServlet.java      ← handles login + DB auth
+  │       │   └── RegisterServlet.java   ← handles registration
+  │       └── webapp/
+  │           ├── index.html             ← login page (Bootstrap)
+  │           ├── register.html          ← registration page (Bootstrap)
+  │           ├── success.jsp            ← shows username + email after login
+  │           └── WEB-INF/
+  │               ├── lib/               ← paste MySQL JAR here
+  │               └── web.xml            ← servlet URL mappings
+
+================================================================================
+STEP 1 — MySQL Database Setup (Run FIRST)
+================================================================================
+  Open MySQL Command Line Client and run:
+
+    CREATE DATABASE labdb;
+
+    USE labdb;
+
+    CREATE TABLE users (
+        id       INT PRIMARY KEY AUTO_INCREMENT,
+        username VARCHAR(50),
+        password VARCHAR(50),
+        email    VARCHAR(100)
+    );
+
+  ✔ This creates the database and users table.
+  ✔ You can optionally insert a test user:
+    INSERT INTO users (username, password, email)
+    VALUES ('admin', 'admin123', 'admin@gmail.com');
+
+================================================================================
+STEP 2 — Create Dynamic Web Project in Eclipse
+================================================================================
+  1. Open Eclipse IDE for Enterprise Java and Web Developers.
+  2. File → New → Dynamic Web Project
+  3. Project Name: Login
+  4. Target Runtime: Apache Tomcat v9.0
+     (If not listed → see STEP 3 first, then come back)
+  5. Click Finish.
+
+================================================================================
+STEP 3 — Add & Configure Tomcat 9 in Eclipse (if not done)
+================================================================================
+  1. Window → Preferences → Server → Runtime Environments → Add
+  2. Select "Apache Tomcat v9.0" → Next
+  3. Browse to your extracted Tomcat root folder
+     ⚠ Select ROOT folder only — e.g., C:\Tomcat9
+        Must contain: bin/, conf/, lib/, webapps/
+  4. Finish → Apply and Close.
+
+================================================================================
+STEP 4 — Fix: Change Dynamic Web Module to 4.0 (CRITICAL)
+================================================================================
+  ⚠ Eclipse 2026-03 creates projects with Web Module 5.0 (Jakarta EE).
+    Tomcat 9 only supports 4.0 (Java EE). This WILL cause errors if not fixed.
+
+  Fix:
+  1. Right-click project → Properties → Project Facets
+  2. Change "Dynamic Web Module" → 5.0 to 4.0
+  3. Click "Further configuration available..." → set Runtime: Tomcat v9.0
+  4. Apply → OK.
+
+  ⚠ Also confirm web.xml uses:
+    version="4.0"
+    xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+  ❌ NOT: xmlns="https://jakarta.ee/xml/ns/jakartaee" (that is Tomcat 10+)
+
+================================================================================
+STEP 5 — Copy Files into Eclipse Project
+================================================================================
+  1. DBConnection.java    → src/main/java/
+  2. LoginServlet.java    → src/main/java/
+  3. RegisterServlet.java → src/main/java/
+  4. index.html           → src/main/webapp/
+  5. register.html        → src/main/webapp/
+  6. success.jsp          → src/main/webapp/
+  7. web.xml              → src/main/webapp/WEB-INF/  (replace existing)
+
+================================================================================
+STEP 6 — Add MySQL Connector JAR (MANDATORY)
+================================================================================
+  You have: mysql-connector-j-9.6.0.jar
+
+  ✅ Method 1: Copy JAR directly (Recommended — ensures Tomcat sees it)
+  → Copy the JAR file into:
+    src/main/webapp/WEB-INF/lib/
+
+  ✅ Method 2: Add via Build Path
+  1. Right-click project → Build Path → Configure Build Path
+  2. Libraries → Add External JARs → select mysql-connector-j-9.6.0.jar
+  3. Apply and Close.
+
+  Then add to Deployment Assembly (so Tomcat can use it at runtime):
+  1. Right-click project → Properties → Deployment Assembly
+  2. Click Add → Java Build Path Entries → select mysql JAR → Finish
+  3. Apply and Close.
+
+  ⚠ Having JAR ONLY in "Referenced Libraries" is NOT enough for Tomcat.
+    It MUST be inside WEB-INF/lib or mapped via Deployment Assembly.
+
+================================================================================
+STEP 7 — Fix Build Path (if "HttpServlet not found" error)
+================================================================================
+  1. Right-click project → Build Path → Configure Build Path
+  2. Add Library → Server Runtime → Apache Tomcat v9.0 → Finish
+  ✔ This links javax.servlet.* from Tomcat's lib to your project.
+
+================================================================================
+STEP 8 — Fix Deployment Assembly (if 404 error after running)
+================================================================================
+  1. Right-click project → Properties → Deployment Assembly
+  2. You MUST see these mappings:
+       src/main/java    →  WEB-INF/classes
+       src/main/webapp  →  /
+  3. If src/main/webapp → / is missing:
+     Click Add → Folder → src/main/webapp → Finish
+  4. Apply and Close.
+
+================================================================================
+STEP 9 — Add Project to Tomcat Server
+================================================================================
+  1. Go to Servers tab (Window → Show View → Servers)
+  2. Right-click Tomcat v9.0 → Add and Remove...
+  3. Move "Login" to Configured side → Finish.
+
+================================================================================
+STEP 10 — Clean and Run
+================================================================================
+  1. Project → Clean → select Login → OK
+  2. Right-click Tomcat → Clean
+  3. Right-click project → Run As → Run on Server → select Tomcat → Finish
+
+================================================================================
+STEP 11 — Open in Browser
+================================================================================
+  URL: http://localhost:8080/Login/
+
+  Test Flow:
+  1. Click "Register" → fill username, password, email → submit
+     → On success: redirected back to login page
+  2. Enter credentials → click Login
+     → On success: success.jsp shows "Welcome [username]" + email
+     → On failure: "Invalid Login ❌" with Try Again link
+
+================================================================================
+COMMON ERRORS & FIXES
+================================================================================
+
+  ❌ ClassNotFoundException: com.mysql.cj.jdbc.Driver
+  ✔ Fix: MySQL JAR is NOT reaching Tomcat at runtime.
+    → Copy JAR into WEB-INF/lib/ directly
+    → OR add via Deployment Assembly (see STEP 6)
+
+  ❌ NullPointerException (after driver error)
+  ✔ Fix: DBConnection returns null because driver failed.
+    → Always fix ClassNotFoundException first
+
+  ❌ 404 Not Found (/Login/index.html)
+  ✔ Fix:
+    → Check Deployment Assembly: src/main/webapp must map to /
+    → Right-click Server → Clean → Restart
+    → Re-add project to server (Remove → Add again)
+
+  ❌ HttpServlet cannot be resolved / javax.servlet not found
+  ✔ Fix: Add Tomcat to Build Path (see STEP 7)
+    → Use "import javax.servlet.*" — NOT "import jakarta.servlet.*"
+
+  ❌ Dynamic Web Module 5.0 / Tomcat 9 not compatible
+  ✔ Fix: Change Project Facets → Dynamic Web Module → 4.0 (see STEP 4)
+
+  ❌ Could not find or load main class org.apache.catalina.startup.Bootstrap
+  ✔ Fix: Tomcat folder selected incorrectly in Eclipse.
+    → Remove Tomcat from Runtime Environments
+    → Re-add, select ROOT Tomcat folder (contains bin/, conf/, lib/)
+    → NOT the bin/ subfolder
+
+  ❌ Port 8080 already in use
+  ✔ Fix: Double-click server in Servers tab → change port 8080 → 8081
+    → Access via: http://localhost:8081/Login/
+
+  ❌ Blank page after login (success.jsp shows nothing)
+  ✔ Fix: Confirm success.jsp is in src/main/webapp/ (NOT inside WEB-INF/)
+    → Files inside WEB-INF are not directly browser-accessible
+
+  ❌ ${username} shows literally on success page
+  ✔ Fix: Make sure the file is success.JSP (not .html)
+    → JSP evaluates ${} EL expressions; HTML does not
+
+================================================================================
+QUICK CONCEPT (For Viva/Exam)
+================================================================================
+  - JDBC: Java Database Connectivity — connects Java to MySQL using a driver.
+  - PreparedStatement: prevents SQL injection by using ? placeholders.
+  - RequestDispatcher.forward(): passes control from servlet to JSP while keeping
+    request attributes (username, email) available via ${} in JSP.
+  - response.sendRedirect(): sends browser to a new URL (used after registration).
+  - WEB-INF/lib/: Tomcat reads JARs from here at runtime.
+  - web.xml: maps URL patterns (/login, /register) to servlet classes.

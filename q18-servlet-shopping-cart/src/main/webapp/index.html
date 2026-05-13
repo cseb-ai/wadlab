@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="card p-4 shadow mx-auto" style="width: 400px;">
+
+            <h3 class="text-center">Shopping Cart</h3>
+
+            <form action="cart" method="post">
+
+                <div class="form-check">
+                    <input type="checkbox" name="product" value="Laptop-50000" class="form-check-input">
+                    <label class="form-check-label">Laptop - &#8377;50000</label>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" name="product" value="Mobile-20000" class="form-check-input">
+                    <label class="form-check-label">Mobile - &#8377;20000</label>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" name="product" value="Headphones-2000" class="form-check-input">
+                    <label class="form-check-label">Headphones - &#8377;2000</label>
+                </div>
+
+                <br>
+                <button class="btn btn-success w-100">Add to Cart</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class SetCookieServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        // Read the username submitted from the form
+        String username = request.getParameter("username");
+
+        // Create a cookie named "username" with a 1-hour expiry
+        Cookie cookie = new Cookie("username", username);
+        cookie.setMaxAge(60 * 60); // 1 hour in seconds
+        response.addCookie(cookie);
+
+        // Send a Bootstrap-styled HTML response
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        out.println("<!DOCTYPE html>");
+        out.println("<html>");
+        out.println("<head>");
+        out.println("    <title>Cookie Saved</title>");
+        out.println("    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>");
+        out.println("</head>");
+        out.println("<body class='bg-light'>");
+        out.println("    <div class='container d-flex justify-content-center align-items-center vh-100'>");
+        out.println("        <div class='card p-4 shadow text-center'>");
+        out.println("            <h2 class='text-success'>&#10003; Cookie Saved Successfully!</h2>");
+        out.println("            <br>");
+        out.println("            <a href='index.html' class='btn btn-primary'>Go Back</a>");
+        out.println("        </div>");
+        out.println("    </div>");
+        out.println("</body>");
+        out.println("</html>");
+    }
+}

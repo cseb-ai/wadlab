@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- INTERNAL DTD DEFINITION -->
+<!DOCTYPE bookstore [
+  <!ELEMENT bookstore (book+)>
+  <!ELEMENT book (title, author, year, price)>
+  <!ATTLIST book category CDATA #REQUIRED>
+  <!ELEMENT title (#PCDATA)>
+  <!ELEMENT author (#PCDATA)>
+  <!ELEMENT year (#PCDATA)>
+  <!ELEMENT price (#PCDATA)>
+]>
+<bookstore>
+    <book category="web-development">
+        <title>HTML5 and CSS3</title>
+        <author>Jon Duckett</author>
+        <year>2014</year>
+        <price>35.00</price>
+    </book>
+    <book category="programming">
+        <title>Effective Java</title>
+        <author>Joshua Bloch</author>
+        <year>2018</year>
+        <price>45.00</price>
+    </book>
+</bookstore>

@@ -1,0 +1,7 @@
+Theory: Bootstrap Framework
+
+What it is: Bootstrap is a widely popular, open-source CSS framework originally created by Twitter.
+
+Why we use it: Instead of manually writing hundreds of lines of complex CSS (like we did in Question 1), Bootstrap provides pre-written utility classes. This saves immense amounts of time and guarantees perfect mobile responsiveness out-of-the-box.
+
+How it works: We link the Bootstrap CDN in our HTML `<head>`. Then, we simply add classes to our tags. For example, assigning `class='container'` centers the content, and using the 12-column grid system (`class='col-md-6'`) automatically decides how wide cards should be on laptops versus cell phones.

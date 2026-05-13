@@ -1,0 +1,7 @@
+Theory: CSS Flexbox & Grid
+
+What it is: CSS Flexbox and Grid are fundamental layout engines built into modern web browsers.
+
+Why we use it: Before Flex and Grid, developers had to use difficult 'float' attributes or HTML tables. Flexbox is designed for 1-Dimensional layouts (aligning items in a single row or column), while Grid is designed for complex 2-Dimensional layouts (rows AND columns simultaneously).
+
+How it works: We define a parent container as `display: flex` or `display: grid`. The browser then automatically calculates the available screen space, allowing internal elements to stretch, shrink, or wrap dynamically based on properties like `justify-content` or `grid-template-columns`.

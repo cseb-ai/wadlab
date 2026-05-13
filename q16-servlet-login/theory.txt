@@ -1,0 +1,7 @@
+Theory: Enterprise Java Backend Abstraction (MVC)
+
+What it is: Java Servlets are standardized Java classes that expand the native capabilities of Enterprise Servers (like Apache Tomcat), enabling raw Java code to intercept HTTP internet traffic natively.
+
+Why we use it: HTML is static; it cannot talk to MySQL databases. Node.js works, but Java Servlet multithreading algorithms provide vastly superior raw computation processing power specifically designed to handle enterprise workloads with zero memory leaks.
+
+How it works: The User interacts with standard HTML Client forms. Submitting the browser Form executes an HTTP POST Request aimed centrally at Tomcat over port 8080. Tomcat analyzes the URL, maps it dynamically inside `web.xml`, and forwards the raw internet payload directly into your `.java` class context. We parse parameters securely, bridge JDBC to MySQL, authenticate, and flush `out.println` string responses natively back generating secure custom HTML dynamically over the wire.

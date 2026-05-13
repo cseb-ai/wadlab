@@ -1,0 +1,7 @@
+Software Required:
+1. Visual Studio Code
+2. Node.js with built-in npm (Node Package Manager).
+
+Download Links:
+- VS Code: https://code.visualstudio.com/
+- Node.js LTS: https://nodejs.org/

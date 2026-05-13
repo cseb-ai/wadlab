@@ -1,0 +1,7 @@
+How to Run/Validate in Eclipse IDE:
+1. Open Eclipse IDE.
+2. Go to File -> New -> Project... -> General -> Project. Name it "XML_Lab".
+3. Right-click the new project folder -> New -> File and generate the XML and DTD/XSD files, placing my code inside.
+4. Ensure files are saved.
+5. Right-click on the `bookstore.xml` file -> Click "Validate".
+6. Eclipse will execute internal structural validation and print "The XML file is valid" as a pop-up confirmation box!

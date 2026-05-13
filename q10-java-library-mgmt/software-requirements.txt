@@ -1,0 +1,18 @@
+Software Required:
+1. Java Development Kit (JDK 8+)
+2. Eclipse IDE for Enterprise Java and Web Developers
+3. MySQL Community Installer (Server & Client)
+4. MySQL Connector J (.jar file)
+
+Download Links:
+- Eclipse IDE: https://www.eclipse.org/downloads/packages/
+- JDK: https://adoptium.net/
+- MySQL Installer: https://dev.mysql.com/downloads/installer/
+- MySQL Connector J: https://dev.mysql.com/downloads/connector/j/
+
+MySQL Installation via Community Installer:
+1. Run MySQL Installer -> Select "Server only" or "Developer Default".
+2. Set your MySQL root password to: admin
+3. Once running, open MySQL Command Line Client, login using: admin
+4. Type: CREATE DATABASE labdb;
+5. Type: USE labdb;

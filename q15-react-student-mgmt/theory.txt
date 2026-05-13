@@ -1,0 +1,7 @@
+Theory: Single Page Application (SPA) Routing Architectures
+
+What it is: A mechanism where an entire website lives statically on one single unmoving HTML page, but utilizes specialized Javascript engines to simulate multi-page architecture.
+
+Why we use it: Loading physical `.html` pages across the network takes significant time, forcing the screen to blink white. An SPA prevents that blink, making websites feel instantly snappy like a localized mobile application.
+
+How it works: We completely decouple the UI by separating modules into distinct `.jsx` component files. We deploy `react-router-dom` in the root engine. The user clicks a `<Link>` component. The Router intercepts the URL change command, prevents the browser from actually requesting a new page from the server, and instead hot-swaps the physical UI components currently resting cleanly inside the internal DOM memory.

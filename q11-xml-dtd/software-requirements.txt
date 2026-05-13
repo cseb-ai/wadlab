@@ -1,0 +1,5 @@
+Software Required:
+1. Eclipse IDE for Enterprise Java and Web Developers (Provides built-in XML tooling).
+
+Download Links:
+- Eclipse IDE: https://www.eclipse.org/downloads/packages/

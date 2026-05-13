@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cookie Demo | Q14</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+
+        <div class="card shadow p-4" style="width: 400px;">
+
+            <h3 class="text-center text-primary mb-4">Cookie Demo</h3>
+
+            <!-- Set Cookie Form -->
+            <form action="setCookie" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Enter Your Name</label>
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        placeholder="Enter name"
+                        required
+                    >
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success">Save Cookie</button>
+                </div>
+
+            </form>
+
+            <hr>
+
+            <!-- Get Cookie Button -->
+            <div class="d-grid">
+                <a href="getCookie" class="btn btn-info text-white">Get Cookie</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

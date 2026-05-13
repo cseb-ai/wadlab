@@ -1,0 +1,7 @@
+Theory: Secure Data Encapsulation & DML Flow
+
+What it is: Orchestrating the ingestion of sensitive raw user input from public-facing endpoints through hardened Java internal logical verification loops before resting permanently in Relational instances.
+
+Why we use it: Unrestricted raw API inserts always result in corrupted tuples. Using Java Servlets provides the ultimate middle-man layer, physically shielding the core database schema behind an ironclad logical application barrier.
+
+How it works: The HttpServlet intercepts the external string arrays via `request.getParameter()`. Java natively constructs robust JDBC connection matrices utilizing Localhost paths. Utilizing PreparedStatement bindings isolates payload data from SQL compilation mechanisms, blocking SQL injections. Using `executeUpdate()`, Java enforces the persistence transaction, validating integer counts before dynamically generating and transmitting verified completion statuses.

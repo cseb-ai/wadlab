@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog - Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="flex-header">
+        <h1>Product Catalog</h1>
+        <a href="cart.html" class="btn">Go to Cart</a>
+    </header>
+    <main class="grid-container">
+        <div class="product-card">
+            <h3>Laptop</h3>
+            <p>₹50,000</p>
+            <button onclick="addToCart('Laptop', 50000)" class="btn">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <h3>Smartphone</h3>
+            <p>₹20,000</p>
+            <button onclick="addToCart('Smartphone', 20000)" class="btn">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <h3>Headphones</h3>
+            <p>₹2,500</p>
+            <button onclick="addToCart('Headphones', 2500)" class="btn">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <h3>Smartwatch</h3>
+            <p>₹5,000</p>
+            <button onclick="addToCart('Smartwatch', 5000)" class="btn">Add to Cart</button>
+        </div>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

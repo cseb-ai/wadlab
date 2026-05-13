@@ -1,0 +1,7 @@
+Theory: Consuming REST APIs & Data Visualization
+
+What it is: REST APIs allow frontend websites to request real-time data from external remote servers (like OpenWeatherMap).
+
+Why we use it: You cannot calculate weather or stock data locally. You must connect to central mainframes. Secondly, raw data (JSON strings) is ugly and hard to read, which is why we utilize libraries like Chart.js to draw it nicely.
+
+How it works: We execute the JavaScript `fetch()` method. The browser opens a network request over HTTP to the API endpoint. We capture the returned JSON object, extract physical values (temperature, humidity), and feed them into a Chart.js Engine which physically paints a dynamic bar graph onto an HTML5 Canvas element.

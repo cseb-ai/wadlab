@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h2>Register</h2>
+
+<form onsubmit="return validateRegister()">
+    <input type="text" id="regUser" placeholder="Username"><br><br>
+    <input type="password" id="regPass" placeholder="Password"><br><br>
+    <input type="password" id="confirmPass" placeholder="Confirm Password"><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<script src="js/script.js"></script>
+</body>
+</html>

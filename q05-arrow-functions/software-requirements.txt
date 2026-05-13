@@ -1,0 +1,7 @@
+Software Required:
+1. Microsoft Visual Studio Code
+2. Web Browser (Google Chrome / Firefox)
+
+Installation:
+- Download VS Code from: https://code.visualstudio.com/ Download
+- No extra local services are required.

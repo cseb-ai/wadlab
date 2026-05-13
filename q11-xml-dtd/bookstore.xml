@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookstore SYSTEM "bookstore.dtd">
+<bookstore>
+    <book category="web-development">
+        <title>HTML5 and CSS3</title>
+        <author>Jon Duckett</author>
+        <year>2014</year>
+        <price>35.00</price>
+    </book>
+    <book category="programming">
+        <title>Effective Java</title>
+        <author>Joshua Bloch</author>
+        <year>2018</year>
+        <price>45.00</price>
+    </book>
+</bookstore>

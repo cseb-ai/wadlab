@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather API - Async/Await</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f7f9fc; }
+        .card { background: white; padding: 30px; margin: auto; max-width: 400px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input { padding: 10px; width: 80%; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        #weather-info { margin-top: 20px; display: none; text-align: left; background: #e8f5e9; padding: 15px; border-radius: 5px; }
+        .error { color: red; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Async/Await Weather App</h2>
+        <input type="text" id="city" placeholder="Enter City Name">
+        <br>
+        <button onclick="getWeather()">Fetch Data</button>
+
+        <div id="weather-info"></div>
+        <div id="error-msg" class="error"></div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

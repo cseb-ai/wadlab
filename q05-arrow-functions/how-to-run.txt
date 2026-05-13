@@ -1,0 +1,4 @@
+How to Run:
+1. Open this directory inside VS Code.
+2. Direct approach: Double click the `index.html` file into your browser.
+3. Live approach: Right-click `index.html` -> "Open with Live Server"

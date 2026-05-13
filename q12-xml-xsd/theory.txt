@@ -1,0 +1,7 @@
+Theory: XML Schema Definitions (XSD)
+
+What it is: XSD acts identically to DTD, but is infinitely more capable because it provides 'Strong Typing' enforcement.
+
+Why we use it: DTD only understands raw text (PCDATA). It cannot tell the difference between '100' and 'Apples'. XSD brings database-level architectural constraints (Integers, Decimals, Dates, Mandatory bounds) natively to XML trees.
+
+How it works: We link the local XML to an external (or inline) Schema namespace via `xmlns:xs`. When the parser executes, it explicitly binds types to nodes. If a `<price>` tag demands an `xs:decimal`, and a user accidentally types text into the tag, the parser throws a hard schema violation block, protecting external downstream systems from corruption.

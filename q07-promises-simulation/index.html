@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Simulation</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        .output-box { border: 2px dashed #007bff; padding: 20px; width: 300px; margin: 20px auto; min-height: 50px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; font-size: 16px; margin: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .loading { color: orange; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h2>Simulating Data Fetch using Promises</h2>
+    <p>This creates a custom Promise that resolves or rejects after 2 seconds.</p>
+
+    <button onclick="simulate(true)">Run Success Simulation</button>
+    <button onclick="simulate(false)">Run Failure Simulation</button>
+
+    <div id="output" class="output-box">Output will appear here</div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

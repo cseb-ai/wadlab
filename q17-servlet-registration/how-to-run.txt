@@ -1,0 +1,142 @@
+Q17 - Servlet Registration | How to Run in Eclipse IDE for Enterprise Java (2026-03)
+====================================================================================
+
+PROJECT STRUCTURE (copy files to these locations in Eclipse):
+--------------------------------------------------------------
+  Dynamin/
+  ├── src/
+  │   └── main/
+  │       ├── java/
+  │       │   ├── DBConnection.java      ← MySQL connection utility
+  │       │   └── RegisterServlet.java   ← handles form + DB insert
+  │       └── webapp/
+  │           ├── index.html             ← registration form (Bootstrap)
+  │           ├── success.jsp            ← shows username + email on success
+  │           └── WEB-INF/
+  │               ├── lib/               ← paste MySQL JAR here
+  │               └── web.xml            ← servlet URL mapping
+
+================================================================================
+STEP 1 — MySQL Database Setup (Run FIRST)
+================================================================================
+  Open MySQL Command Line Client and run:
+
+    USE labdb;
+
+    CREATE TABLE register (
+        id       INT PRIMARY KEY AUTO_INCREMENT,
+        username VARCHAR(50),
+        password VARCHAR(50),
+        email    VARCHAR(100)
+    );
+
+  (If labdb doesn't exist yet: CREATE DATABASE labdb; USE labdb;)
+
+================================================================================
+STEP 2 — Create Dynamic Web Project in Eclipse
+================================================================================
+  1. File → New → Dynamic Web Project
+  2. Project Name: Dynamin
+  3. Target Runtime: Apache Tomcat v9.0
+  4. Click Finish.
+
+================================================================================
+STEP 3 — Fix: Change Dynamic Web Module to 4.0 (CRITICAL)
+================================================================================
+  ⚠ Eclipse 2026-03 defaults to Web Module 5.0 (Jakarta EE).
+    Tomcat 9 only supports 4.0 (Java EE). Must fix before running.
+
+  1. Right-click project → Properties → Project Facets
+  2. Change "Dynamic Web Module" → 5.0 to 4.0
+  3. Click "Further configuration available..." → Runtime: Tomcat v9.0
+  4. Apply → OK.
+
+================================================================================
+STEP 4 — Copy Files into Eclipse Project
+================================================================================
+  1. DBConnection.java    → src/main/java/
+  2. RegisterServlet.java → src/main/java/
+  3. index.html           → src/main/webapp/
+  4. success.jsp          → src/main/webapp/
+  5. web.xml              → src/main/webapp/WEB-INF/  (replace existing)
+
+================================================================================
+STEP 5 — Add MySQL Connector JAR (MANDATORY)
+================================================================================
+  Copy mysql-connector-j-9.6.0.jar into:
+    src/main/webapp/WEB-INF/lib/
+
+  ⚠ Just having it in "Referenced Libraries" is NOT enough.
+    Tomcat reads JARs from WEB-INF/lib/ at runtime.
+
+================================================================================
+STEP 6 — Fix Build Path (if "HttpServlet not found" error)
+================================================================================
+  1. Right-click project → Build Path → Configure Build Path
+  2. Add Library → Server Runtime → Apache Tomcat v9.0 → Finish
+
+================================================================================
+STEP 7 — Fix Deployment Assembly (if 404 error)
+================================================================================
+  1. Right-click project → Properties → Deployment Assembly
+  2. Must have: src/main/webapp → /
+  3. If missing: Add → Folder → src/main/webapp → Finish
+  4. Apply and Close.
+
+================================================================================
+STEP 8 — Add Project to Server & Run
+================================================================================
+  1. Servers tab → Right-click Tomcat → Add and Remove → add Dynamin
+  2. Project → Clean
+  3. Right-click Tomcat → Clean → Restart
+  4. Right-click project → Run As → Run on Server
+
+================================================================================
+STEP 9 — Open in Browser & Test
+================================================================================
+  URL: http://localhost:8080/Dynamin/
+
+  Flow:
+  1. Fill username, password, email → click Register
+  2. Data is inserted into MySQL register table
+  3. success.jsp displays: "Registration Successful"
+                           "Welcome [username]"
+                           "Email: [email]"
+  4. Click "Register Another" to go back and register again
+
+================================================================================
+COMMON ERRORS & FIXES
+================================================================================
+
+  ❌ ClassNotFoundException: com.mysql.cj.jdbc.Driver
+  ✔ JAR not in WEB-INF/lib → copy it there directly
+
+  ❌ 404 Not Found (/Dynamin/index.html)
+  ✔ Deployment Assembly missing: src/main/webapp → /
+  ✔ Right-click Server → Clean → Restart
+
+  ❌ ${username} shows literally on success.jsp
+  ✔ File must be .JSP not .html (JSP evaluates ${} EL expressions)
+  ✔ Make sure success.jsp is in src/main/webapp/ (NOT in WEB-INF/)
+
+  ❌ Database Connection Failed
+  ✔ Check: MySQL running, labdb exists, table 'register' exists
+  ✔ Credentials: username=root, password=admin
+
+  ❌ Registration Failed (i = 0)
+  ✔ Check table name is exactly "register" (not "users")
+  ✔ Check column names match: username, password, email
+
+  ❌ Dynamic Web Module 5.0 / Tomcat 9 incompatible
+  ✔ Change Project Facets → Dynamic Web Module → 4.0
+
+================================================================================
+QUICK CONCEPT (For Viva/Exam)
+================================================================================
+  - Servlet handles HTTP POST from the registration form.
+  - JDBC (Java Database Connectivity) connects Java to MySQL.
+  - PreparedStatement uses ? placeholders — prevents SQL injection.
+  - RequestDispatcher.forward() passes data to success.jsp via attributes.
+  - ${username} in JSP reads the request attribute set by the servlet.
+  - WEB-INF/lib/ is where Tomcat looks for JAR files at runtime.
+  - Table name used: register (separate from the users table in Q16).

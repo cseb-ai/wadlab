@@ -1,0 +1,7 @@
+Theory: Declarative DOM & State Hooks
+
+What it is: React is a powerful UI Javascript library prioritizing Declarative DOM manipulation mapped directly to reactive state variables.
+
+Why we use it: Standard HTML/JS forces you to manually select tags and rewrite them (document.getElementById). When websites get huge, this breaks. React allows you to write HTML seamlessly fused directly into logic (JSX), updating the screen entirely automatically.
+
+How it works: We deploy the `useState()` Hook. Whenever the weather API returns new temperature packets, we update the React State variable. The React Core Engine detects this change and autonomously repaints the visual Chart module on the screen without demanding hard page reloads from the developer.

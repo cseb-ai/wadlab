@@ -1,0 +1,157 @@
+Q18 - Servlet Shopping Cart | How to Run in Eclipse IDE for Enterprise Java (2026-03)
+====================================================================================
+
+PROJECT STRUCTURE (copy files to these locations in Eclipse):
+--------------------------------------------------------------
+  Ecatalog/
+  ├── src/
+  │   └── main/
+  │       ├── java/
+  │       │   ├── DBConnection.java    ← MySQL connection utility
+  │       │   └── CartServlet.java     ← handles cart submission + DB insert
+  │       └── webapp/
+  │           ├── index.html           ← product selection page (checkboxes)
+  │           ├── success.jsp          ← shows selected items + total
+  │           └── WEB-INF/
+  │               ├── lib/             ← paste MySQL JAR here
+  │               └── web.xml          ← servlet URL mapping
+
+================================================================================
+STEP 1 — MySQL Database Setup (Run FIRST)
+================================================================================
+  Open MySQL Command Line Client and run:
+
+    USE labdb;
+
+    CREATE TABLE cart (
+        id           INT PRIMARY KEY AUTO_INCREMENT,
+        product_name VARCHAR(100),
+        price        DOUBLE
+    );
+
+  (If labdb doesn't exist: CREATE DATABASE labdb; USE labdb;)
+
+================================================================================
+STEP 2 — Create Dynamic Web Project in Eclipse
+================================================================================
+  1. File → New → Dynamic Web Project
+  2. Project Name: Ecatalog
+  3. Target Runtime: Apache Tomcat v9.0
+  4. Click Finish.
+
+================================================================================
+STEP 3 — Fix: Change Dynamic Web Module to 4.0 (CRITICAL)
+================================================================================
+  ⚠ Eclipse 2026-03 defaults to Web Module 5.0 (Jakarta EE).
+    Tomcat 9 only supports 4.0 (Java EE).
+
+  1. Right-click project → Properties → Project Facets
+  2. Change "Dynamic Web Module" from 5.0 → 4.0
+  3. "Further configuration available..." → Runtime: Tomcat v9.0
+  4. Apply → OK.
+
+================================================================================
+STEP 4 — Copy Files into Eclipse Project
+================================================================================
+  1. DBConnection.java  → src/main/java/
+  2. CartServlet.java   → src/main/java/
+  3. index.html         → src/main/webapp/
+  4. success.jsp        → src/main/webapp/
+  5. web.xml            → src/main/webapp/WEB-INF/  (replace existing)
+
+================================================================================
+STEP 5 — Add MySQL JAR (MANDATORY)
+================================================================================
+  Copy mysql-connector-j-9.6.0.jar into:
+    src/main/webapp/WEB-INF/lib/
+
+  ⚠ "Referenced Libraries" is NOT enough for Tomcat runtime.
+    JAR must be inside WEB-INF/lib/.
+
+================================================================================
+STEP 6 — Fix Build Path (if "HttpServlet not found" error)
+================================================================================
+  Right-click project → Build Path → Configure Build Path
+  → Add Library → Server Runtime → Apache Tomcat v9.0 → Finish
+
+================================================================================
+STEP 7 — Fix Deployment Assembly (if 404 error)
+================================================================================
+  Right-click project → Properties → Deployment Assembly
+  Must have: src/main/webapp → /
+  If missing: Add → Folder → src/main/webapp → Finish → Apply
+
+================================================================================
+STEP 8 — Clean, Add to Server & Run
+================================================================================
+  1. Project → Clean
+  2. Servers tab → Right-click Tomcat → Clean
+  3. Servers tab → Right-click Tomcat → Restart
+  4. Right-click project → Run As → Run on Server
+
+================================================================================
+STEP 9 — Open in Browser & Test
+================================================================================
+  URL: http://localhost:8080/Ecatalog/
+
+  Flow:
+  1. Check one or more products (Laptop, Mobile, Headphones)
+  2. Click "Add to Cart"
+  3. Each selected item is inserted into MySQL cart table
+  4. success.jsp shows selected items and total price
+
+================================================================================
+COMMON ERRORS & FIXES
+================================================================================
+
+  ❌ ClassNotFoundException: com.app.CartServlet
+  ✔ web.xml is using old package prefix.
+    Fix: Change <servlet-class> to just: CartServlet (no package)
+    This project uses default package — no "com.app" prefix needed.
+
+  ❌ ClassNotFoundException: com.mysql.cj.jdbc.Driver
+  ✔ MySQL JAR not in WEB-INF/lib
+    → Copy JAR directly into WEB-INF/lib/ folder
+
+  ❌ 404 Not Found (/Ecatalog/cart)
+  ✔ Deployment Assembly is wrong or servlet not deployed.
+    → Right-click Server → Clean → Restart
+    → Check Deployment Assembly: src/main/webapp must map to /
+
+  ❌ ${total} shows literally instead of the number
+  ✔ File must be success.JSP not .html
+  ✔ Check success.jsp is in src/main/webapp/ (NOT WEB-INF/)
+
+  ❌ Items not stored in DB but page shows success
+  ✔ Check table name is exactly "cart" (lowercase)
+  ✔ Check columns: product_name, price
+
+  ❌ 500 Internal Server Error
+  ✔ Open Eclipse Console (Window → Show View → Console)
+    The real error will appear there — fix based on that.
+
+  ❌ Port 8080 in use
+  ✔ Double-click server → change port to 8081
+    Access: http://localhost:8081/Ecatalog/
+
+================================================================================
+KEY LESSON: Package vs Default Package in web.xml
+================================================================================
+  If you use     | Then web.xml must use
+  ---------------|-----------------------
+  default package| <servlet-class>CartServlet</servlet-class>
+  com.app package| <servlet-class>com.app.CartServlet</servlet-class>
+
+  ⚠ Mismatch between package and web.xml = ClassNotFoundException
+
+================================================================================
+QUICK CONCEPT (For Viva/Exam)
+================================================================================
+  - Checkboxes with the same name ("product") send multiple values.
+  - request.getParameterValues("product") returns a String[] of all checked items.
+  - Each value is "Name-Price" (e.g., "Laptop-50000") — split by "-" to parse.
+  - PreparedStatement used in a loop to insert each product into the cart table.
+  - RequestDispatcher.forward() passes items[] and total to success.jsp.
+  - JSP scriptlet (<% %>) iterates the String[] array to display each item.
+  - ${total} uses Expression Language (EL) to display the request attribute.
+  - WEB-INF/lib/ is where Tomcat finds JARs at runtime.

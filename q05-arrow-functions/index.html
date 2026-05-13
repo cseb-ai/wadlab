@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Functions Demo</title>
+    <style>
+        body { font-family: Arial; padding: 30px; line-height: 1.6; }
+        .box { padding: 15px; border: 1px solid #ccc; margin-bottom: 20px; border-radius: 5px; }
+        button { padding: 10px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #0056b3; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h2>Demonstration of JavaScript Arrow Functions</h2>
+    
+    <div class="box">
+        <h3>1. Simple Arrow Function</h3>
+        <p>Function that adds two numbers: <code>const add = (a, b) => a + b;</code></p>
+        <button onclick="demoSimple()">Test add(5, 10)</button>
+        <div id="res-simple"></div>
+    </div>
+
+    <div class="box">
+        <h3>2. Array map() with Arrow Function</h3>
+        <p>Doubling an array <code>[1, 2, 3, 4]</code> using <code>array.map(x => x * 2)</code>.</p>
+        <button onclick="demoMap()">Map Array</button>
+        <div id="res-map"></div>
+    </div>
+
+    <div class="box">
+        <h3>3. Callback with Arrow Function</h3>
+        <p>Using <code>setTimeout(() => { ... }, 1000)</code> as a callback.</p>
+        <button onclick="demoCallback()">Start 1-second timeout</button>
+        <div id="res-callback"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

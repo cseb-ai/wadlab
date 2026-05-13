@@ -1,0 +1,7 @@
+Theory: Full CRUD Architecture Integration
+
+What it is: CRUD stands for Create, Read, Update, and Delete. It is the core functional architectural pattern representing over 90% of all modern enterprise software.
+
+Why we use it: Fusing all 4 core database operations into a single cohesive Java Console loop allows administrators to fully manage institutional properties without direct SQL access.
+
+How it works: We utilize an infinite `while` loop hooked to a Java `Scanner`. We prompt the librarian to input numeric options. We deploy a `switch` statement that reroutes the librarian into distinct JDBC operational bridges. Every bridge executes a distinct prepared SQL command, achieving total autonomous library database manipulation.

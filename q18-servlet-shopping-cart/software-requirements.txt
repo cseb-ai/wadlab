@@ -1,0 +1,15 @@
+Software Required:
+1. Java Development Kit (JDK 8+)
+2. Eclipse IDE for Enterprise Java and Web Developers
+3. Apache Tomcat Server (Web Container)
+4. MySQL Community Installer and MySQL Connector/J JAR
+
+Download Links:
+- Eclipse IDE: https://www.eclipse.org/downloads/packages/
+- Tomcat 9+ ZIP: https://tomcat.apache.org/
+- MySQL Installer: https://dev.mysql.com/downloads/installer/
+- MySQL Connector J: https://dev.mysql.com/downloads/connector/j/
+
+MySQL Backend Environment:
+1. Use MySQL Installer. Set password to: admin.
+2. Open MySQL Command line, login, execute: CREATE DATABASE labdb; USE labdb;
